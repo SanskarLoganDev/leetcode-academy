@@ -1,4 +1,5 @@
 # 410. Split Array Largest Sum
+# Neetcode 250
 
 # Given an integer array nums and an integer k, split nums into k non-empty subarrays such that the largest sum of any subarray is minimized.
 
@@ -29,6 +30,68 @@
 
 # Time complexity: O(n * 2ⁿ)
 # Space complexity: O(n)
+
+# - n = len(nums) — total number of elements in the array.
+# - k = total number of subarrays we need to create.
+# - m = number of subarrays we still need to create during recursion.
+
+# 1. Time complexity: O(n² × k)
+# For memoized DP problems, we generally calculate time complexity using:
+# Time complexity = Number of unique states x Work per state
+# Step 1: Calculate the number of unique states
+# Look at our recursive function:
+# def dfs(i, m):
+
+# Our memoization key is:
+# key = (i, m)
+
+# There are two variables that define our DP state:
+# Variable	Possible values	 Number of possibilities
+# i	           0 to n-1	          O(n)
+# m	           1 to k	          O(k)
+# Therefore, the maximum number of unique states is:
+
+# O(n) * O(k) = O(nk)
+
+# Step 2: Calculate the work done per state
+# Inside each recursive call, we have:
+# for j in range(i, len(nums) - m + 1):
+#     curSum += nums[j]
+
+#     maxSum = max(curSum, dfs(j + 1, m - 1))
+#     res = min(res, maxSum)
+
+#     if curSum > res:
+#         break
+
+# This loop tries every possible ending position for the current subarray.
+
+# Using our example:
+# dfs(0,3):
+#     j=0 -> [7]
+#     j=1 -> [7,2]
+#     j=2 -> [7,2,5]
+
+# dfs(1,2):
+#     j=1 -> [2]
+#     j=2 -> [2,5]
+#     j=3 -> [2,5,10]
+
+# dfs(2,2):
+#     j=2 -> [5]
+#     j=3 -> [5,10]
+
+# In the worst case, each unique state can execute the loop approximately n times.
+
+# Therefore:
+# Work per state = O(n)
+# Each iteration performs constant-time operations, apart from recursive calls whose computations are accounted for through memoization.
+# Step 3: Combine both
+# Number of unique states = O(n × k)
+# Work per state          = O(n)
+
+# Total time = O(n × k) × O(n)
+#            = O(n² × k)
 
 class Solution:
     def splitArray(self, nums: list[int], k: int) -> int:
@@ -206,4 +269,4 @@ class Solution:
 # [7,2]   | [5,10]  | [8]      -> max(9,15,8)=15
 # [7,2,5] | [10]    | [8]      -> max(14,10,8)=14
 
-# Final answer=min(23,18,17,18,15,14)=14
+# Final answer = min(23,18,17,18,15,14)=14
